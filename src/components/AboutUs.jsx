@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaLinux, FaUbuntu, FaFedora, FaRedhat } from 'react-icons/fa';
 
@@ -20,6 +20,9 @@ const galleryImages = [
 ];
 
 const AboutUs = () => {
+  // State to track which card is active (for mobile toggle)
+  const [activeCard, setActiveCard] = useState(null);
+
   return (
     <section id="about" className="py-24 relative overflow-hidden">
       
@@ -36,6 +39,7 @@ const AboutUs = () => {
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            className="order-2 lg:order-1" // Ensure text is below images on mobile if needed
           >
             <div className="inline-block px-4 py-1 rounded-full border border-wlugOrange/30 bg-wlugOrange/10 text-wlugOrange text-xs font-mono mb-6">
               EST. 2003
@@ -54,25 +58,35 @@ const AboutUs = () => {
             </p>
           </motion.div>
 
-          {/* Right: The Polaroid Gallery */}
+          {/* Right: The Polaroid Gallery (Updated with Mobile Fixes) */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative h-[400px] w-full flex items-center justify-center"
+            className="relative h-[400px] w-full flex items-center justify-center order-1 lg:order-2"
           >
             {galleryImages.map((img, index) => (
               <motion.div
                 key={index}
+                // DESKTOP: Hover works
                 whileHover={{ scale: 1.1, rotate: 0, zIndex: 50 }}
-                className={`absolute w-64 h-80 bg-white p-3 shadow-2xl rounded-sm transform transition-all duration-300 cursor-pointer ${img.rotate}`}
+                // MOBILE: Tap works
+                whileTap={{ scale: 1.1, rotate: 0, zIndex: 50 }}
+                onClick={() => setActiveCard(index)}
+                
+                className={`absolute w-64 h-80 bg-white p-3 shadow-2xl rounded-sm transform transition-all duration-300 cursor-pointer ${img.rotate}
+                   ${activeCard === index ? 'z-50 scale-110 !rotate-0' : ''}
+                `}
                 style={{ 
                   zIndex: index, 
-                  left: index * 40 + 'px' // Cascading effect
+                  // Responsive Positioning Logic
+                  left: typeof window !== 'undefined' && window.innerWidth < 768 
+                    ? (index * 25 - 40) + 'px'  // Tighter overlap for mobile screens
+                    : (index * 40) + 'px'       // Standard spread for desktop
                 }}
               >
                 {/* Image Area */}
-                <div className="w-full h-56 bg-zinc-200 overflow-hidden mb-4">
+                <div className="w-full h-56 bg-zinc-200 overflow-hidden mb-4 pointer-events-none">
                   <img src={img.src} alt="Event Memory" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
                 </div>
                 {/* Caption Area */}
