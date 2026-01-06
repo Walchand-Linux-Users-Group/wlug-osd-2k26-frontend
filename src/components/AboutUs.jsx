@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaLinux, FaUbuntu, FaFedora, FaRedhat } from 'react-icons/fa';
 
+
 // 1. Data for the Timeline
 const events = [
   { year: 'August', title: 'LinuxDiary', desc: 'The journey begins here. Introduction to the Linux Kernel, Shell scripting, and FOSS ideology.', icon: <FaLinux /> },
@@ -12,10 +13,10 @@ const events = [
 
 // 2. Data for the Gallery (Placeholders - replace src with your actual images)
 const galleryImages = [
-  { src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=300&h=300", rotate: "-rotate-6" },
-  { src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=300&h=300", rotate: "rotate-3" },
-  { src: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=300&h=300", rotate: "-rotate-3" },
-  { src: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=300&h=300", rotate: "rotate-6" },
+  { src: "https://res.cloudinary.com/dgqi8yqza/image/upload/v1767728827/ex_pvp_joouij.jpg?auto=format&fit=crop&q=80&w=300&h=300", rotate: "-rotate-6" },
+  { src: "https://res.cloudinary.com/dgqi8yqza/image/upload/v1767728827/rugved_xvcvxh.jpg?auto=format&fit=crop&q=80&w=300&h=300", rotate: "rotate-3" },
+  { src: "https://res.cloudinary.com/dgqi8yqza/image/upload/v1767728827/group_fjfroh.jpg?auto=format&fit=crop&q=80&w=300&h=300", rotate: "-rotate-3" },
+  { src: "https://res.cloudinary.com/dgqi8yqza/image/upload/v1767728827/memory_gq4e4c.jpg?auto=format&fit=crop&q=80&w=300&h=300", rotate: "rotate-6" },
 ];
 
 const AboutUs = () => {

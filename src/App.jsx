@@ -15,7 +15,6 @@ function App() {
       <Hero />
       
       {/* Unified About + Gallery + Legacy Section */}
-      <AboutUs />
       
       <SectionSeparator title="EVENT SCHEDULE" />
       <Schedule />
@@ -23,6 +22,7 @@ function App() {
       <SectionSeparator title="TECH STACK" />
       <Sessions />
       
+      <AboutUs />
       <Register />
       <Footer />
     </BackgroundWrapper>
