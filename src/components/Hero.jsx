@@ -30,9 +30,9 @@ const Hero = () => {
 
         <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-white mb-6 drop-shadow-2xl">
           OPEN SOURCE DAY <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-wlugOrange to-yellow-500">
+          <div className="text-transparent bg-clip-text bg-gradient-to-r from-wlugOrange to-yellow-500">
             2K26
-          </span>
+          </div>
         </h1>
 
         <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
