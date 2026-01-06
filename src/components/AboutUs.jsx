@@ -91,7 +91,6 @@ const AboutUs = () => {
                 </div>
                 {/* Caption Area */}
                 <div className="text-center font-mono text-zinc-800 text-sm opacity-70">
-                  Memory_0{index + 1}.jpg
                 </div>
               </motion.div>
             ))}
