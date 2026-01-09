@@ -20,14 +20,15 @@ const Navbar = () => {
     
     {/* Links Section */}
     {/* ADDED: pointer-events-auto */}
-    <div className="hidden md:flex gap-8 text-sm font-medium text-zinc-400 pointer-events-auto">
+    <div className="hidden md:flex gap-8 text-lg font-medium text-zinc-400 pointer-events-auto">
       <a href="#about" className="hover:text-wlugOrange transition-colors">About</a>
       <a href="#schedule" className="hover:text-wlugOrange transition-colors">Schedule</a>
+      <a href="#hero-section" className="hover:text-wlugOrange transition-colors">Go to Top</a>
     </div>
 
     {/* Button Section */}
     {/* ADDED: pointer-events-auto */}
-    <a href="#register" className="pointer-events-auto bg-wlugOrange text-black px-6 py-2 rounded-md font-bold hover:bg-orange-500 transition-all shadow-[0_0_15px_rgba(255,102,0,0.3)]">Register Now</a>
+    <a href="#register" className="pointer-events-auto bg-wlugOrange text-white px-6 py-2 rounded-md font-bold hover:bg-orange-500 transition-all shadow-[0_0_15px_rgba(255,102,0,0.3)]">Register Now</a>
 
   </motion.nav>
   );

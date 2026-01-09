@@ -7,7 +7,7 @@ const events = [
   { year: 'August', title: 'LinuxDiary', desc: 'The journey begins here. Introduction to the Linux Kernel, Shell scripting, and FOSS ideology.', icon: <FaLinux /> },
   { year: 'October', title: 'Open Source Day', desc: 'Our flagship international tech fest celebrating the spirit of collaboration and code.', icon: <FaUbuntu /> },
   { year: 'February', title: 'Metamorphosis', desc: 'Transforming students into developers through workshops on Docker, K8s, and Cloud.', icon: <FaFedora /> },
-  { year: 'April', title: 'Technotweet', desc: 'A national-level symposium. The ultimate test of technical prowess and innovation.', icon: <FaRedhat /> },
+  // { year: 'April', title: 'Technotweet', desc: 'A national-level symposium. The ultimate test of technical prowess and innovation.', icon: <FaRedhat /> },
 ];
 
 // 2. Data for the Gallery
@@ -38,9 +38,9 @@ const AboutUs = () => {
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="order-2 lg:order-1" 
+            className="order-2 lg:order-1 mx-8" 
           >
-            <div className="inline-block px-4 py-1 rounded-full border border-wlugOrange/30 bg-wlugOrange/10 text-wlugOrange text-xs font-mono mb-6">
+            <div className="inline-block px-4 py-1  rounded-full border border-wlugOrange/30 bg-wlugOrange/10 text-wlugOrange text-xs font-mono mb-6">
               EST. 2003
             </div>
             <h2 className="text-5xl font-bold text-white mb-6 leading-tight">
@@ -133,9 +133,9 @@ const AboutUs = () => {
                   <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-wlugOrange/10 to-transparent rounded-tr-xl"></div>
 
                   <div className="flex items-center justify-between mb-4">
-                    <span className="px-3 py-1 rounded bg-black/30 border border-white/5 text-wlugOrange font-mono text-xs font-bold tracking-wider">
+                    {/* <span className="px-3 py-1 rounded bg-black/30 border border-white/5 text-wlugOrange font-mono text-xs font-bold tracking-wider">
                       {item.year}
-                    </span>
+                    </span> */}
                     <div className="text-zinc-500 text-2xl group-hover:text-wlugOrange transition-colors">
                       {item.icon}
                     </div>

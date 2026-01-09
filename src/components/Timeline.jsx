@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const events = [
-  { year: 'August', title: 'LinuxDiary', desc: 'Introduction to the Linux Kernel and Shell.' },
+  { year: 'as', title: 'LinuxDiary', desc: 'Introduction to the Linux Kernel and Shell.' },
   { year: 'October', title: 'Open Source Day', desc: 'The biggest tech fest celebrating FOSS.' },
   { year: 'February', title: 'Metamorphosis', desc: 'Workshops on Docker, Kubernetes & Cloud.' },
   { year: 'April', title: 'Technotweet', desc: 'National level technical symposium.' },
@@ -45,9 +45,9 @@ const Timeline = () => {
               {/* The Event Card */}
               <div className="ml-12 md:ml-0 w-full md:w-1/2 pl-0 md:px-8">
                 <div className="group p-6 rounded-2xl bg-zinc-900/40 border border-white/5 hover:border-wlugOrange/30 transition-all hover:bg-zinc-900/80 backdrop-blur-sm">
-                  <span className="text-wlugOrange font-mono text-xs tracking-widest mb-2 block">
+                  {/* <span className="text-wlugOrange font-mono text-xs tracking-widest mb-2 block">
                     {item.year}
-                  </span>
+                  </span> */}
                   <h3 className="text-xl font-bold text-white mb-2 group-hover:text-wlugOrange transition-colors">
                     {item.title}
                   </h3>

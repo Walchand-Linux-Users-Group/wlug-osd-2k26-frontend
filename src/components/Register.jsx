@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaUser, FaEnvelope, FaPhone, FaUniversity, FaDownload, FaSpinner, FaCheckCircle } from 'react-icons/fa';
 import QRCode from "react-qr-code";
 import html2canvas from 'html2canvas';
+import * as htmlToImage from 'html-to-image';
 
 const Register = () => {
   // 1. State for Form Data
@@ -10,8 +11,8 @@ const Register = () => {
     name: '',
     email: '',
     phone: '',
-    college: 'Walchand College of Engineering',
-    year: 'SY'
+    college: '',
+    year: ''
   });
 
   const [status, setStatus] = useState('idle'); // idle | loading | success
@@ -40,7 +41,8 @@ const Register = () => {
     try {
       // API CALL to your Node.js Backend
       // NOTE: Change URL to your deployed link later (e.g., https://osd-backend.render.com)
-      const response = await fetch('https://wlug-osd-2026-backend.onrender.com/api/register', {
+      // const response = await fetch('https://wlug-osd-2026-backend.onrender.com/api/register', {
+      const response = await fetch('http://localhost:5000/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -68,29 +70,26 @@ const Register = () => {
 
   // 5. Download Function (High Quality)
   const downloadTicket = async () => {
-    if (!ticketRef.current) return;
+  if (!ticketRef.current) return;
 
-    try {
-      const canvas = await html2canvas(ticketRef.current, {
-        backgroundColor: '#000000', // Force black background for the image
-        scale: 2,                   // High resolution (2x)
-        useCORS: true,              // Allow external images
-        logging: false,
-      });
+  try {
+    // 1. Generate PNG using the better library
+    const dataUrl = await htmlToImage.toPng(ticketRef.current, {
+      quality: 1.0,
+      backgroundColor: '#000000', // Ensure dark background
+    });
 
-      const image = canvas.toDataURL("image/png");
-      const link = document.createElement("a");
-      link.href = image;
-      link.download = `OSD26_Ticket_${formData.name.replace(/\s+/g, '_') || 'Guest'}.png`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+    // 2. Trigger Download
+    const link = document.createElement('a');
+    link.download = `OSD26_Ticket_${formData.name.replace(/\s+/g, '_')}.png`;
+    link.href = dataUrl;
+    link.click();
 
-    } catch (error) {
-      console.error("Ticket generation failed:", error);
-      alert("Could not download ticket. Please take a screenshot.");
-    }
-  };
+  } catch (error) {
+    console.error("Download failed:", error);
+    alert("Still failing? Try taking a screenshot manually.");
+  }
+};
 
   return (
     <section id="register" className="py-24 px-4 md:px-6 relative z-30">

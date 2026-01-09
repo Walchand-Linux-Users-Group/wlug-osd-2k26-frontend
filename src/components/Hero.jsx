@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 const Hero = () => {
   return (
-    <div className="relative w-full h-screen flex flex-col items-center justify-center px-4">
+    <div id='hero-section' className="relative w-full h-screen flex flex-col items-center justify-center px-4">
       
       {/* 3D Element Container - Centered and Floating */}
       <motion.div 
@@ -37,7 +37,7 @@ const Hero = () => {
 
         <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
           Join the largest open source gathering at Walchand College of Engineering. 
-          Master Git, DevOps, and the art of collaboration.
+          Master Git, and the art of collaboration.
         </p>
 
         <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
@@ -52,15 +52,13 @@ const Hero = () => {
         </div>
       </motion.div>
 
-      {/* Stats / Logos at Bottom */}
-      <div className="absolute bottom-10 w-full border-t border-white/5 pt-6">
+      {/* <div className="absolute bottom-10 w-full border-t border-white/5 pt-6">
         <div className="container mx-auto flex justify-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-             {/* Icons would go here (Git, Docker, etc) */}
              <span className="font-bold text-xl">Git</span>
              <span className="font-bold text-xl">Docker</span>
              <span className="font-bold text-xl">Linux</span>
         </div>
-      </div>
+      </div> */}
 
     </div>
   );

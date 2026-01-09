@@ -8,7 +8,7 @@ const scheduleData = [
     time: "09:00 AM",
     title: "Session 1A: Open Source & Linux",
     speaker: "Sweta Patel",
-    location: "Main Lab",
+    location: "Main CCF",
     type: "git",
     desc: "Philosophy of FOSS, basic Linux commands (ls, pwd, cat), and setting up the environment."
   },
@@ -17,7 +17,7 @@ const scheduleData = [
     time: "10:30 AM",
     title: "Session 1B: Git Mastery",
     speaker: "Siddharth Shrimali",
-    location: "Main Lab",
+    location: "Main CCF",
     type: "git",
     desc: "Deep dive into VCS. Git architecture, branching, merging, handling conflicts, and Pull Requests."
   },
@@ -35,7 +35,7 @@ const scheduleData = [
     time: "01:00 PM",
     title: "Session 2A: CyberSec & Tools",
     speaker: "Varun Kachroo",
-    location: "Main Lab",
+    location: "Main CCF",
     type: "security",
     desc: "CIA Triad and the Hacker's Toolkit: John The Ripper, Nmap, Metasploit, and Wireshark."
   },
@@ -44,7 +44,7 @@ const scheduleData = [
     time: "02:00 PM",
     title: "Session 2B: Detection & Defense",
     speaker: "Neel Shinde",
-    location: "Main Lab",
+    location: "Main CCF",
     type: "security",
     desc: "Analyzing logs, identifying brute force attacks, and securing outbound traffic."
   },
@@ -53,7 +53,7 @@ const scheduleData = [
     time: "03:00 PM",
     title: "SPECIAL: Reverse Engineering",
     speaker: "Chaitanya Patil",
-    location: "Main Auditorium",
+    location: "Main CCF",
     type: "special",
     desc: "The star event. Unraveling the secrets of compiled code."
   },
@@ -74,11 +74,11 @@ const Schedule = () => {
             <p className="text-zinc-500">A packed day of code, security, and innovation.</p>
           </div>
           
-          <div className="flex gap-4 text-xs font-mono text-zinc-500">
+          {/* <div className="flex gap-4 text-xs font-mono text-zinc-500">
             <span className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-wlugOrange"></span> Git/Linux</span>
             <span className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-green-500"></span> Security</span>
             <span className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-purple-500"></span> Special</span>
-          </div>
+          </div> */}
         </div>
 
         <div className="bg-zinc-900/40 border border-white/5 rounded-3xl overflow-hidden backdrop-blur-sm">
@@ -117,7 +117,7 @@ const Schedule = () => {
                 </div>
                 
                 <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 text-sm text-zinc-500 mb-3">
-                  <span className="text-zinc-300 font-medium">Speaker: {item.speaker}</span>
+                  {/* <span className="text-zinc-300 font-medium">Speaker: {item.speaker}</span> */}
                   <span className="flex items-center gap-1">
                     <FaMapMarkerAlt className="text-xs" /> {item.location}
                   </span>

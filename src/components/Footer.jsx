@@ -46,7 +46,7 @@ const Footer = () => {
                  className="text-3xl text-zinc-400 hover:text-wlugOrange hover:-translate-y-1 hover:scale-110 transition-all duration-300">
                  <FaXTwitter />
               </a>
-              <a href="https://discord.com/invite/3ce8hBZfc8" target="_blank" rel="noopener noreferrer"
+              <a href="https://discord.com/invite/2XESRHNPWt" target="_blank" rel="noopener noreferrer"
                  className="text-3xl text-zinc-400 hover:text-wlugOrange hover:-translate-y-1 hover:scale-110 transition-all duration-300">
                  <FaDiscord />
               </a>
@@ -61,14 +61,14 @@ const Footer = () => {
           <div className="flex justify-center md:justify-end gap-16 text-sm">
             
             {/* Navigation Links (Internal for smooth scroll) */}
-            <div className="flex flex-col space-y-3 text-right">
+            <div className="flex flex-col space-y-3 text-left">
                <a href="#" className="text-zinc-400 hover:text-white hover:translate-x-1 transition-all">Home</a>
                <a href="#register" className="text-zinc-400 hover:text-white hover:translate-x-1 transition-all">Register</a>
                <a href="#about" className="text-zinc-400 hover:text-white hover:translate-x-1 transition-all">About Us</a>
             </div>
 
             {/* Legal Links (External) */}
-            <div className="flex flex-col space-y-3 text-right">
+            <div className="flex flex-col space-y-3 text-left">
                <a href="https://github.com/Walchand-Linux-Users-Group/gitbook/blob/wiki/policies/privacy-policy.md" 
                   target="_blank" rel="noopener noreferrer"
                   className="text-zinc-400 hover:text-white hover:translate-x-1 transition-all">
