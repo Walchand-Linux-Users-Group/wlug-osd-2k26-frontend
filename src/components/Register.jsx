@@ -41,8 +41,8 @@ const Register = () => {
     try {
       // API CALL to your Node.js Backend
       // NOTE: Change URL to your deployed link later (e.g., https://osd-backend.render.com)
-      // const response = await fetch('https://wlug-osd-2026-backend.onrender.com/api/register', {
-      const response = await fetch('http://localhost:5000/api/register', {
+      const response = await fetch('https://wlug-osd-2026-backend.onrender.com/api/register', {
+      // const response = await fetch('http://localhost:5000/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
