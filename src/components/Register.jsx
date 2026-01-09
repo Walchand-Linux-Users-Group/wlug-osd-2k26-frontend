@@ -41,8 +41,8 @@ const Register = () => {
     try {
       // API CALL to your Node.js Backend
       // NOTE: Change URL to your deployed link later (e.g., https://osd-backend.render.com)
-      const response = await fetch('https://wlug-osd-2026-backend.onrender.com/api/register', {
       // const response = await fetch('http://localhost:5000/api/register', {
+        const response = await fetch('https://wlug-osd-2026-backend.onrender.com/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -142,7 +142,7 @@ const Register = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="relative group">
                     <FaUniversity className="absolute top-4 left-4 text-zinc-500 group-focus-within:text-wlugOrange transition-colors" />
-                    <input type="text" name="college" placeholder="College Name" defaultValue="Walchand College of Engineering" onChange={handleChange}
+                    <input type="text" name="college" placeholder="College Name" defaultValue="" onChange={handleChange}
                       className="w-full bg-black/40 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-wlugOrange transition-all placeholder-zinc-600" />
                   </div>
                   <select name="year" onChange={handleChange}
