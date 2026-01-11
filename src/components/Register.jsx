@@ -2,11 +2,9 @@ import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FaUser, FaEnvelope, FaPhone, FaUniversity, FaDownload, FaSpinner, FaCheckCircle } from 'react-icons/fa';
 import QRCode from "react-qr-code";
-import html2canvas from 'html2canvas';
-import * as htmlToImage from 'html-to-image';
+import * as htmlToImage from 'html-to-image'; // Kept for manual download button
 
 const Register = () => {
-  // 1. State for Form Data
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -15,13 +13,11 @@ const Register = () => {
     year: ''
   });
 
-  const [status, setStatus] = useState('idle'); // idle | loading | success
+  const [status, setStatus] = useState('idle'); 
   const [uniqueId, setUniqueId] = useState(null);
   
-  // 2. Ref to capture the ticket for download
   const ticketRef = useRef(null);
 
-  // 3. Helper to generate Random ID
   const generateID = () => {
     return 'OSD-' + Math.random().toString(36).substr(2, 9).toUpperCase();
   };
@@ -30,29 +26,31 @@ const Register = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // 4. Handle Submit (Connects to Backend)
+  // --- CLEANED UP SUBMIT FUNCTION ---
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('loading');
 
-    // Generate ID here to send to backend
+    // 1. Generate ID locally
     const newId = generateID();
 
     try {
-      // API CALL to your Node.js Backend
-      // NOTE: Change URL to your deployed link later (e.g., https://osd-backend.render.com)
+      // 2. Prepare Data (NO IMAGE, just text)
+      const dataToSend = {
+        ...formData,
+        ticketId: newId, // ✅ FIXED: Variable name matches now
+      };
+
+      // 3. Send to Render Backend
+      // ✅ FIXED: Using your live Render URL
+      const response = await fetch('https://wlug-osd-2026-backend.onrender.com/api/register', {
       // const response = await fetch('http://localhost:5000/api/register', {
-        const response = await fetch('https://wlug-osd-2026-backend.onrender.com/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          ticketId: newId 
-        }),
+        body: JSON.stringify(dataToSend),
       });
 
       if (response.ok) {
-        // Success: Show the Ticket
         setUniqueId(newId);
         setStatus('success');
       } else {
@@ -68,28 +66,23 @@ const Register = () => {
     }
   };
 
-  // 5. Download Function (High Quality)
+  // Keep this for client-side download button
   const downloadTicket = async () => {
-  if (!ticketRef.current) return;
-
-  try {
-    // 1. Generate PNG using the better library
-    const dataUrl = await htmlToImage.toPng(ticketRef.current, {
-      quality: 1.0,
-      backgroundColor: '#000000', // Ensure dark background
-    });
-
-    // 2. Trigger Download
-    const link = document.createElement('a');
-    link.download = `OSD26_Ticket_${formData.name.replace(/\s+/g, '_')}.png`;
-    link.href = dataUrl;
-    link.click();
-
-  } catch (error) {
-    console.error("Download failed:", error);
-    alert("Still failing? Try taking a screenshot manually.");
-  }
-};
+    if (!ticketRef.current) return;
+    try {
+      const dataUrl = await htmlToImage.toPng(ticketRef.current, {
+        quality: 1.0,
+        backgroundColor: '#000000',
+      });
+      const link = document.createElement('a');
+      link.download = `OSD26_Ticket_${formData.name.replace(/\s+/g, '_')}.png`;
+      link.href = dataUrl;
+      link.click();
+    } catch (error) {
+      console.error("Download failed:", error);
+      alert("Try taking a screenshot manually.");
+    }
+  };
 
   return (
     <section id="register" className="py-24 px-4 md:px-6 relative z-30">
@@ -117,40 +110,38 @@ const Register = () => {
             {status !== 'success' ? (
               <form onSubmit={handleSubmit} className="space-y-6">
                 
-                {/* Name */}
+                {/* Inputs... (Same as before) */}
                 <div className="relative group">
                   <FaUser className="absolute top-4 left-4 text-zinc-500 group-focus-within:text-wlugOrange transition-colors" />
                   <input type="text" name="name" required placeholder="Full Name" onChange={handleChange}
                     className="w-full bg-black/40 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-wlugOrange transition-all placeholder-zinc-600" />
                 </div>
 
-                {/* Email */}
                 <div className="relative group">
                   <FaEnvelope className="absolute top-4 left-4 text-zinc-500 group-focus-within:text-wlugOrange transition-colors" />
                   <input type="email" name="email" required placeholder="Email Address" onChange={handleChange}
                     className="w-full bg-black/40 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-wlugOrange transition-all placeholder-zinc-600" />
                 </div>
 
-                {/* Phone */}
                 <div className="relative group">
                   <FaPhone className="absolute top-4 left-4 text-zinc-500 group-focus-within:text-wlugOrange transition-colors" />
                   <input type="tel" name="phone" required placeholder="Phone Number" onChange={handleChange}
                     className="w-full bg-black/40 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-wlugOrange transition-all placeholder-zinc-600" />
                 </div>
 
-                {/* College & Year */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="relative group">
                     <FaUniversity className="absolute top-4 left-4 text-zinc-500 group-focus-within:text-wlugOrange transition-colors" />
-                    <input type="text" name="college" placeholder="College Name" defaultValue="" onChange={handleChange}
+                    <input type="text" name="college" placeholder="College Name" onChange={handleChange}
                       className="w-full bg-black/40 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-wlugOrange transition-all placeholder-zinc-600" />
                   </div>
                   <select name="year" onChange={handleChange}
                     className="w-full bg-black/40 border border-white/10 rounded-xl py-3 px-4 text-zinc-300 focus:outline-none focus:border-wlugOrange transition-all">
+                    <option value="">Select Year</option>
+                    <option value="FY">First Year</option>
                     <option value="SY">Second Year</option>
                     <option value="TY">Third Year</option>
                     <option value="BTech">B.Tech</option>
-                    <option value="FY">First Year</option>
                   </select>
                 </div>
 
@@ -184,38 +175,28 @@ const Register = () => {
             )}
           </motion.div>
 
-
-          {/* RIGHT COLUMN: THE LIVE TICKET PREVIEW */}
+          {/* RIGHT COLUMN: TICKET PREVIEW (SAME AS BEFORE) */}
           <motion.div 
              initial={{ opacity: 0, scale: 0.9 }}
              whileInView={{ opacity: 1, scale: 1 }}
              viewport={{ once: true }}
              className="sticky top-24"
           >
-            {/* THIS DIV IS CAPTURED BY HTML2CANVAS */}
             <div ref={ticketRef} id="ticket-node" className="relative w-full aspect-[16/9] bg-gradient-to-br from-[#1a1a1a] to-black rounded-3xl border border-white/10 overflow-hidden shadow-2xl flex">
-              
-              {/* Decorative Left Stripe */}
               <div className="w-12 md:w-16 h-full bg-wlugOrange flex flex-col items-center justify-center gap-4 py-8 border-r border-dashed border-black/30">
                 <span className="vertical-writing text-black font-black tracking-widest text-lg md:text-xl rotate-180" style={{ writingMode: 'vertical-rl' }}>
                   OSD 2K26
                 </span>
               </div>
-
-              {/* Main Ticket Content */}
               <div className="flex-1 p-6 md:p-8 flex flex-col justify-between relative">
-                 {/* Background Watermark */}
                  <div className="absolute right-0 bottom-0 opacity-5 text-8xl md:text-9xl font-black text-white pointer-events-none select-none">
                     LINUX
                  </div>
-
-                 {/* Ticket Header */}
                  <div className="flex justify-between items-start">
                     <div>
                        <h3 className="text-[10px] md:text-xs text-wlugOrange font-mono mb-1 tracking-widest">OFFICIAL ENTRY PASS</h3>
                        <h1 className="text-2xl md:text-4xl font-black italic text-white tracking-tighter">OPEN SOURCE DAY</h1>
                     </div>
-                    {/* QR Code Container (White box for contrast) */}
                     <div className="bg-white p-2 rounded-lg shadow-lg">
                       {uniqueId ? (
                          <QRCode value={uniqueId} size={60} />
@@ -224,8 +205,6 @@ const Register = () => {
                       )}
                     </div>
                  </div>
-
-                 {/* User Details */}
                  <div className="grid grid-cols-2 gap-4 mt-4 relative z-10">
                     <div>
                        <h4 className="text-[10px] text-zinc-500 uppercase tracking-wider mb-1">Attendee</h4>
@@ -240,8 +219,6 @@ const Register = () => {
                        </p>
                     </div>
                  </div>
-
-                 {/* Footer ID Section */}
                  <div className="mt-auto pt-4 md:pt-6 border-t border-white/5 flex justify-between items-end relative z-10">
                     <div>
                       <h4 className="text-[10px] text-zinc-500 mb-1">UNIQUE ENTRY ID</h4>
@@ -255,11 +232,6 @@ const Register = () => {
                  </div>
               </div>
             </div>
-
-            <p className="text-center text-zinc-600 text-xs mt-6 font-mono">
-              * Please present this ticket at the registration desk.
-            </p>
-
           </motion.div>
 
         </div>
