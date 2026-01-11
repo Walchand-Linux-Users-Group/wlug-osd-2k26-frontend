@@ -28,7 +28,7 @@ const Navbar = () => {
 
     {/* Button Section */}
     {/* ADDED: pointer-events-auto */}
-    {/* <a href="#register" className="pointer-events-auto bg-wlugOrange text-white px-6 py-2 rounded-md font-bold hover:bg-orange-500 transition-all shadow-[0_0_15px_rgba(255,102,0,0.3)]">Register Now</a> */}
+    <a href="#register" className="pointer-events-auto bg-wlugOrange text-white px-6 py-2 rounded-md font-bold hover:bg-orange-500 transition-all shadow-[0_0_15px_rgba(255,102,0,0.3)]">Register Now</a>
 
   </motion.nav>
   );

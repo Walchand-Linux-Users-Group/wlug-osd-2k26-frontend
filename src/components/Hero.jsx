@@ -41,10 +41,10 @@ const Hero = () => {
         </p>
 
         <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
-          {/* <a href="#register" className="group relative px-8 py-3 bg-wlugOrange text-black font-bold rounded-lg overflow-hidden transition-all hover:scale-105">
+          <a href="#register" className="group relative px-8 py-3 bg-wlugOrange text-black font-bold rounded-lg overflow-hidden transition-all hover:scale-105">
             <div className="absolute inset-0 w-full h-full bg-white/20 group-hover:translate-x-full transition-transform duration-500 skew-x-12 -translate-x-full"></div>
             Register Now
-          </a> */}
+          </a>
           
           <a href="#schedule" className="px-8 py-3 bg-transparent border border-gray-700 text-white rounded-lg hover:border-wlugOrange hover:text-wlugOrange transition-colors">
             View Schedule
