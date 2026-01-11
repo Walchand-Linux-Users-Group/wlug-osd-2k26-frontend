@@ -7,6 +7,7 @@ import Sessions from './components/Sessions';
 import Register from './components/Register';
 import Footer from './components/Footer';
 import BackgroundWrapper from './components/BackgroundWrapper';
+import RegistrationClosed from './components/RegistrationClosed';
 
 function App() {
   return (
@@ -23,7 +24,8 @@ function App() {
       <Sessions />
       
       <AboutUs />
-      <Register />
+      {/* <Register /> */}
+      <RegistrationClosed />
       <Footer />
     </BackgroundWrapper>
   );
