@@ -24,8 +24,8 @@ function App() {
       <Sessions />
       
       <AboutUs />
-      {/* <Register /> */}
-      <RegistrationClosed />
+      <Register />
+      {/* <RegistrationClosed /> */}
       <Footer />
     </BackgroundWrapper>
   );
